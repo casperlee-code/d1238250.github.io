@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課程作業、簡報與自我測驗儀表板</title>
+    <!-- 引入 Outfit 字體與 FontAwesome 圖標 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #08090d;
+            --bg-secondary: #0d0f17;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover-border: rgba(255, 255, 255, 0.18);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --color-primary: #00f2fe;
+            --color-secondary: #4facfe;
+            --color-accent: #b156ff;
+            --color-accent-grad: linear-gradient(135deg, #b156ff 0%, #7b2ff7 100%);
+            --gradient-blue: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --shadow-glow: 0 8px 32px 0 rgba(0, 242, 254, 0.15);
+            --shadow-card: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+            --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(123, 47, 247, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 242, 254, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(15, 17, 26, 0.5) 0px, transparent 100%);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 頂部導航欄 */
+        header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(8, 9, 13, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            background: var(--gradient-blue);
+            -webkit-background-clip: border-box;
+            -webkit-text-fill-color: var(--bg-primary);
+            padding: 0.4rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            border: none;
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--shadow-glow);
+            filter: brightness(1.1);
+        }
+
+        /* 標籤導航欄 */
+        .navigation-tabs {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            color: var(--color-primary);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-blue);
+            border-radius: 3px 3px 0 0;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* 主要佈局 */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        /* 儀表板總結區 */
+        .dashboard-summary {
+            background: rgba(15, 17, 26, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-summary {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .progress-section h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .overall-progress-bar-container {
+            background: rgba(255, 255, 255, 0.05);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .overall-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-blue);
+            border-radius: 6px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-blue);
+        }
+
+        .stat-card.accent::before {
+            background: var(--color-accent-grad);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-top: 0.2rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 作業過濾按鈕 */
+        .filter-tabs {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-tab {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--glass-hover-border);
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-blue);
+            color: var(--bg-primary);
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* 作業卡片清單 */
+        .assignment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .assignment-card {
+            background: rgba(15, 17, 26, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-4px) scale(1.005);
+            border-color: var(--glass-hover-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 242, 254, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .source-tag {
+            background: rgba(79, 172, 254, 0.1);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            color: #60a5fa;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            width: fit-content;
+        }
+
+        .source-tag i {
+            font-size: 0.7rem;
+        }
+
+        .assignment-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-not-started {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .status-in-progress {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+
+        .card-body {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .requirements-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .requirements-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .requirements-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .requirements-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0.3rem;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .card-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .meta-item i {
+            color: var(--color-secondary);
+        }
+
+        .actions-section {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .status-select {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .status-select:focus {
+            border-color: var(--color-primary);
+        }
+
+        .notes-area {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .notes-toggle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0;
+            transition: color 0.3s;
+        }
+
+        .notes-toggle:hover {
+            color: var(--text-primary);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 80px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            resize: vertical;
+            outline: none;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .notes-textarea:focus {
+            border-color: var(--color-accent);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* ==================== 課程瀏覽器佈局 ==================== */
+        .course-browser-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .course-browser-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .deck-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .deck-sidebar-item {
+            background: rgba(15, 17, 26, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: var(--font-main);
+        }
+
+        .deck-sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--glass-hover-border);
+            color: var(--text-primary);
+        }
+
+        .deck-sidebar-item.active {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.08) 0%, rgba(79, 172, 254, 0.08) 100%);
+            border-color: var(--color-primary);
+            color: var(--text-primary);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.05);
+        }
+
+        .deck-sidebar-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .deck-sidebar-item span {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .deck-detail-container {
+            background: rgba(15, 17, 26, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .deck-detail-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .deck-detail-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.4rem;
+        }
+
+        .deck-detail-filename {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .deck-detail-filename i {
+            color: var(--color-primary);
+        }
+
+        .deck-section {
+            margin-bottom: 2rem;
+        }
+
+        .deck-section-title {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 3px solid var(--color-primary);
+            padding-left: 0.6rem;
+        }
+
+        .deck-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .slides-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .slide-image-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .slide-image-card:hover {
+            transform: scale(1.03) translateY(-2px);
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .slide-image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .slide-number-overlay {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--text-primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+
+        /* ==================== 測驗系統樣式 ==================== */
+        .quiz-start-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .quiz-start-screen i {
+            font-size: 4rem;
+            margin-bottom: 1.2rem;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quiz-card {
+            background: rgba(15, 17, 26, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.2rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .quiz-progress-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .quiz-progress-bar-bg {
+            background: rgba(255, 255, 255, 0.05);
+            height: 6px;
+            border-radius: 3px;
+            width: 100%;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--color-accent);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.8rem;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-button {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.1rem 1.5rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .option-button:hover {
+            border-color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(4px);
+        }
+
+        .option-button.selected {
+            background: var(--gradient-blue);
+            color: var(--bg-primary);
+            border-color: transparent;
+            font-weight: 700;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .option-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid currentColor;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .option-button.selected .option-indicator {
+            background: var(--bg-primary);
+            color: var(--color-primary);
+            border-color: var(--bg-primary);
+        }
+
+        .quiz-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* 測驗結果樣式 */
+        .results-score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 8px solid var(--color-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 1.5rem auto;
+            position: relative;
+            box-shadow: 0 0 25px rgba(177, 86, 255, 0.2);
+        }
+
+        .results-score-circle.pass {
+            border-color: var(--color-success);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+        }
+
+        .results-score-circle.fail {
+            border-color: var(--color-danger);
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+        }
+
+        .results-review-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .review-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .review-item.correct {
+            border-left: 4px solid var(--color-success);
+        }
+
+        .review-item.incorrect {
+            border-left: 4px solid var(--color-danger);
+        }
+
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+
+        .review-user-ans {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .review-user-ans span.correct-label {
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        .review-user-ans span.wrong-label {
+            color: var(--color-danger);
+            font-weight: bold;
+        }
+
+        .review-explanation {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--glass-border);
+            border-radius: 8px;
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+        }
+
+        .high-score-tag {
+            font-size: 0.85rem;
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-top: 0.4rem;
+            display: block;
+        }
+
+        /* ==================== Lightbox 燈箱特效 ==================== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 5, 8, 0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+        }
+
+        .lightbox-close:hover {
+            color: var(--text-primary);
+        }
+
+        .lightbox-img-wrapper {
+            position: relative;
+            max-width: 90%;
+            max-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lightbox.show .lightbox-image {
+            transform: scale(1);
+        }
+
+        .lightbox-caption {
+            margin-top: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--color-primary);
+            color: var(--bg-primary);
+            border-color: transparent;
+        }
+
+        .lightbox-nav.prev {
+            left: 2rem;
+        }
+
+        .lightbox-nav.next {
+            right: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .lightbox-nav.prev { left: 0.5rem; }
+            .lightbox-nav.next { right: 0.5rem; }
+        }
+
+        /* 模態視窗 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            padding: 2.2rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--color-danger);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .delete-btn:hover {
+            color: var(--color-danger);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導航 -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Project 2 Learning Dashboard</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn" onclick="exportData()"><i class="fa-solid fa-file-export"></i> 匯出資料</button>
+            <button class="btn btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> 新增自訂作業</button>
+        </div>
+    </header>
+
+    <!-- 頁面頁籤切換 -->
+    <nav class="navigation-tabs">
+        <button id="tabTracker" class="nav-tab active" onclick="switchMainTab('tracker')">
+            <i class="fa-solid fa-square-check"></i> 作業進度追蹤
+        </button>
+        <button id="tabBrowser" class="nav-tab" onclick="switchMainTab('browser')">
+            <i class="fa-solid fa-book-open"></i> 課程簡報與內容
+        </button>
+        <button id="tabQuiz" class="nav-tab" onclick="switchMainTab('quiz')">
+            <i class="fa-solid fa-square-poll-vertical"></i> 自我測驗系統
+        </button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- ==================== 區塊一：作業追蹤模組 ==================== -->
+        <section id="trackerSection">
+            <div class="dashboard-summary">
+                <div class="progress-section">
+                    <h1>課程作業完成進度</h1>
+                    <p>本學期共有多個簡報報告、實驗分析與自主實作項目。努力推進您的學習進度！</p>
+                    <div class="overall-progress-bar-container">
+                        <div id="overallProgress" class="overall-progress-bar"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">完成度百分比</div>
+                    <div id="progressPercentage" class="stat-value">0%</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-label">未完成作業數</div>
+                    <div id="pendingTasks" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterAssignments('all', this)">全部作業</button>
+                <button class="filter-tab" onclick="filterAssignments('not-started', this)">未開始</button>
+                <button class="filter-tab" onclick="filterAssignments('in-progress', this)">進行中</button>
+                <button class="filter-tab" onclick="filterAssignments('completed', this)">已完成</button>
+            </div>
+
+            <div class="assignment-list" id="assignmentListContainer">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+        </section>
+
+
+        <!-- ==================== 區塊二：課程瀏覽模組 ==================== -->
+        <section id="browserSection" style="display: none;">
+            <div class="course-browser-layout">
+                <aside class="deck-sidebar" id="deckSidebarContainer">
+                    <!-- 由 JS 動態渲染 -->
+                </aside>
+
+                <main class="deck-detail-container" id="deckDetailContainer">
+                    <!-- 由 JS 動態渲染 -->
+                </main>
+            </div>
+        </section>
+
+
+        <!-- ==================== 區塊三：自我測驗模組 ==================== -->
+        <section id="quizSection" style="display: none;">
+            <div class="course-browser-layout">
+                <!-- 側邊欄：選擇測驗主題 -->
+                <aside class="deck-sidebar" id="quizSidebarContainer">
+                    <!-- 由 JS 動態渲染 -->
+                </aside>
+
+                <!-- 主要測驗內容區域 -->
+                <main class="quiz-card" id="quizMainContentContainer">
+                    <!-- 由 JS 動態渲染 -->
+                </main>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Lightbox 燈箱元件 -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav prev" onclick="navigateLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-img-wrapper">
+            <img id="lightboxImage" class="lightbox-image" src="" alt="Slide High-Res Image">
+        </div>
+        <button class="lightbox-nav next" onclick="navigateLightbox(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- 新增自訂作業 Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新增自訂追蹤作業</h3>
+                <button class="close-modal" onclick="closeAddModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="taskTitle">作業名稱</label>
+                <input type="text" id="taskTitle" class="form-input" placeholder="例如：期末專案簡報">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="taskSource">來源投影片 / 出處</label>
+                <input type="text" id="taskSource" class="form-input" placeholder="例如：AI agent tool 與 skills (2).pptx">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="taskDue">截止期限</label>
+                <input type="text" id="taskDue" class="form-input" placeholder="例如：期中 / 期末考前">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="taskDesc">作業說明</label>
+                <textarea id="taskDesc" class="form-textarea" rows="3" placeholder="簡短描述作業的目標..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="taskRequirements">具體要求項目 (每行一項)</label>
+                <textarea id="taskRequirements" class="form-textarea" rows="4" placeholder="下載模型進行對比&#10;撰寫分析報告"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeAddModal()">取消</button>
+                <button class="btn btn-primary" onclick="addNewAssignment()">確認新增</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 預設的作業資料
+        const defaultAssignments = [
+            {
+                id: "task-model-compare",
+                title: "模型比較報告 (Model Comparison)",
+                source: "7.生成式AI (2).pptx / 8.大型語言模型 (2).pptx",
+                description: "部署本地端 LLM 並進行跨模型回答的比較分析報告。",
+                requirements: [
+                    "下載並安裝本地模型部屬工具 LM Studio",
+                    "下載不同的開源語言模型（例如 Gemma、Llama 等）",
+                    "使用完全一樣的提示詞 (Prompt) 測試各個模型",
+                    "整理並比較不同模型的回答品質與效能，撰寫模型比較報告"
+                ],
+                dueDate: "學期初課程規定",
+                role: "組員各自下載比較",
+                status: "not-started",
+                notes: "",
+                isCustom: false
+            },
+            {
+                id: "task-ai-story",
+                title: "AI 故事生成 (AI Story Generation)",
+                source: "8.大型語言模型 (2).pptx",
+                description: "利用生成式 AI 輔助，創作包含 AI 插圖的長篇結構故事。",
+                requirements: [
+                    "故事內容需具備完整結構、前後呼應",
+                    "文章長度約為 5,000 字左右",
+                    "故事的「每一個段落」都需要搭配一張 AI 產生的插圖",
+                    "使用 Word 或 Google Doc 進行排版編輯",
+                    "最終需轉存成 PDF 格式提交"
+                ],
+                dueDate: "學期進行中",
+                role: "個人或分組",
+                status: "not-started",
+                notes: "",
+                isCustom: false
+            },
+            {
+                id: "task-midterm-report",
+                title: "期中報告：人工智慧學術文獻比較與分析",
+                source: "6.智慧教育  智慧金融.pptx",
+                description: "選擇一項 AI 應用領域，對比評析近年 2 到 3 篇學術論文。",
+                requirements: [
+                    "文獻選定：選擇近 3 年內 2~3 篇碩博士論文或代表性期刊會議論文",
+                    "簡報長度：小組口頭簡報約 15 分鐘（含 3 分鐘 Q&A問答）",
+                    "報告末頁必須註明「各組員具體貢獻與分工比例」",
+                    "簡報內容須包含：研究背景與問題、研究方法與模型架構比較（Datasets, Algorithms）、實驗結果評估指標、綜合評析與未來實務啟發"
+                ],
+                dueDate: "期中週前後",
+                role: "小組合作報告",
+                status: "not-started",
+                notes: "",
+                isCustom: false
+            },
+            {
+                id: "task-personal-page",
+                title: "個人形象網站與部署 (Personal Landing Page)",
+                source: "12. Google Antigravity Cli.pptx",
+                description: "使用 Antigravity CLI 工具開發並線上部署個人形象網頁。",
+                requirements: [
+                    "建立專案資料夾並利用 `agy` 指令啟動 Antigravity AI",
+                    "對話命令 AI 使用 HTML、CSS 與 JS 生成個人形象網站",
+                    "新增個人學經歷等 md 資料檔案，使用 `@` 標記讓 AI 修改網頁細節",
+                    "註冊 GitHub 帳號並創建新儲存庫",
+                    "將本地網站代碼 Push 推送至 GitHub",
+                    "啟用 GitHub Pages 將網站部署為公開的靜態網頁"
+                ],
+                dueDate: "CLI實作課當堂",
+                role: "個人獨立完成",
+                status: "not-started",
+                notes: "",
+                isCustom: false
+            },
+            {
+                id: "task-group-agent",
+                title: "期末分組實作：打造專屬的 AI Agent",
+                source: "AI agent tool 與 skills (2).pptx",
+                description: "分組選定一項主題，撰寫具備客製化工具與技能的自主代理系統。",
+                requirements: [
+                    "閱讀 AI agent 開發分組實作報告要求",
+                    "選定特定應用場景主題（例如數據分析、特定工具呼叫、多文件回答）",
+                    "為 Agent 設計並實作 Tool（查詢天氣、PDF讀取等單一職責函式）",
+                    "為 Agent 設計更高階的 Skill（組合多個 Tool 與策略推理的複雜能力）",
+                    "撰寫 Agent 系統架構，完成整合測試與成果報告演示"
+                ],
+                dueDate: "期末分組展示",
+                role: "小組協同開發",
+                status: "not-started",
+                notes: "",
+                isCustom: false
+            }
+        ];
+
+        // 投影片檔案與圖片清單 (從投影片實際解壓所得)
+        const slidesImagesData = {
+            "7.生成式AI (2)": ["image1.png", "image2.jpeg", "image3.png", "image4.png", "image5.png", "image6.png", "image7.png", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png", "image16.png", "image17.png", "image18.png", "image19.png", "image20.png", "image21.png", "image22.png", "image23.png", "image24.png", "image25.png", "image26.png", "image27.png", "image28.png", "image29.png", "image30.png", "image31.png", "image32.png", "image33.png", "image34.png", "image35.png", "image36.png"],
+            "10. AI自主運行": ["image1.png", "image2.jpeg", "image3.png", "image4.png", "image5.png", "image6.png", "image7.png", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png", "image16.png", "image17.png", "image18.png", "image19.png", "image20.png", "image21.png", "image22.png", "image23.png", "image24.png", "image25.png", "image26.png", "image27.png", "image28.png", "image29.png", "image30.png", "image31.png", "image32.png", "image33.png"],
+            "8.大型語言模型 (2)": ["image1.png", "image2.jpeg", "image3.png", "image4.png", "image5.png", "image6.png", "image7.png", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png", "image16.png", "image17.png", "image18.png", "image19.png", "image20.png", "image21.png", "image22.jpeg", "image23.png", "image24.png", "image25.png", "image26.png", "image27.png", "image28.png", "image30.png", "image31.png", "image32.png", "image33.png", "image34.png", "image35.png", "image36.png", "image37.png", "image38.png", "image39.png", "image40.png", "image41.png", "image42.png", "image43.png", "image44.png", "image45.png", "image46.png", "image47.png", "image48.png", "image49.png", "image50.png", "image51.png", "image52.png", "image53.png", "image54.png", "image55.png", "image56.png", "image57.png", "image58.png", "image59.png", "image60.png", "image61.png", "image62.png", "image63.png", "image64.png", "image65.png", "image66.png", "image67.png", "image68.png", "image69.png", "image70.png", "image71.png", "image72.png", "image73.png", "image74.jpeg", "image75.png", "image76.png", "image77.png", "image78.png", "image79.png", "image80.png", "image81.png", "image82.png", "image83.png", "image84.png", "image85.png", "image86.png", "image87.png", "image88.png", "image89.png", "image90.png", "image91.png"],
+            "12. Google Antigravity Cli": ["image1.png", "image2.jpeg", "image3.png", "image4.png", "image5.png", "image6.gif", "image7.png", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png", "image16.png", "image17.png", "image18.png", "image19.png", "image20.png", "image21.png", "image22.png", "image23.png"],
+            "9.圖片生成": ["image1.png", "image2.jpeg", "image3.jpeg", "image4.png", "image5.png", "image6.png", "image7.jpeg", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png", "image16.png", "image17.png", "image18.png", "image19.jpeg", "image20.png", "image21.png", "image22.png", "image23.png", "image24.png", "image25.png", "image26.jpeg", "image27.png", "image28.jpeg", "image29.jpeg", "image30.jpeg", "image30.png", "image31.png", "image32.png", "image33.jpeg", "image34.png", "image35.png", "image36.jpeg", "image37.png", "image38.png", "image39.png", "image180.png", "image190.png", "image200.png", "image290.png"],
+            "AI agent tool 與 skills (2)": ["image1.png", "image2.jpeg", "image3.png", "image4.png", "image5.png", "image6.png", "image7.png", "image8.png", "image9.png", "image10.png", "image11.png", "image12.png", "image13.png", "image14.png", "image15.png"],
+            "6.智慧教育  智慧金融": ["image1.png", "image2.jpeg", "image3.jpeg", "image4.png", "image5.png", "image6.png", "image7.jpeg", "image8.jpeg", "image9.jpeg", "image10.jpeg", "image11.png", "image12.png", "image13.jpeg", "image14.jpeg", "image15.jpeg", "image16.jpeg", "image17.jpeg", "image18.jpeg", "image19.png", "image20.png", "image21.png", "image22.png", "image23.png", "image24.png", "image25.png", "image26.png", "image27.png", "image28.png", "image29.png", "image30.png", "image31.png", "image32.png", "image33.png", "image34.png", "image35.png", "image36.png", "image37.png", "image38.png", "image39.png"]
+        };
+
+        // 投影片簡介與大綱內容
+        const courseDecks = [
+            {
+                id: "deck-6",
+                title: "6.智慧教育  智慧金融",
+                file: "6.智慧教育  智慧金融.pptx",
+                description: "本簡報對比了傳統教育與智慧教育的學習模式，介紹自適應學習與學習分析技術。同時介紹機器聽寫（ASR）與文字辨識（OCR）等在遠距教育中的應用。後半段介紹了智慧金融的物聯網與雲端基礎設施、FinTech API經濟與行動支付，並列出了期中報告「文獻比較與分析」的要求。",
+                topics: [
+                    "傳統教育與智慧教育的學習模式對比 (個性化、自適應學習)",
+                    "學術文獻分享：基於 LSTM 神經網路的個性化完整學習路徑推薦系統",
+                    "應用於遠距教育的 AI 模型：ASR 自動語音聽寫 (Whisper) 與 OCR 光學字元辨識",
+                    "智慧金融概念與資訊基礎設施 (IaaS, PaaS, SaaS, HaaS, DaaS 等)",
+                    "金融科技 (FinTech) 三大應用：API經濟、行動支付與雲端大數據",
+                    "AI x 智慧金融：金融客服機器人與 Netflix 股價預測",
+                    "期中報告：人工智慧學術文獻比較與分析要求細則"
+                ]
+            },
+            {
+                id: "deck-7",
+                title: "7.生成式AI (2)",
+                file: "7.生成式AI (2).pptx",
+                description: "本章節介紹生成式 AI 的核心定義（機器產生複雜且有結構的物件，與有限選項做選擇的分類型 AI 不同）。解釋了機器學習、深度學習與神經網路的手段關係，以及如何利用文字接龍（自迴歸策略）生成內容。最後介紹了如何用 LM Studio 部署本地 LLM 模型。",
+                topics: [
+                    "生成式人工智慧 (Generative AI) 的基本概念與原理",
+                    "生成式 AI 與其他 AI 方法之比較 (分類問題 vs 創造性問題)",
+                    "機器學習本質：機器自動從資料中尋找未知參數與函數的過程",
+                    "人工智慧、機器學習、深度學習與生成式 AI 的層級關係",
+                    "LLM 真正做的事：將無窮無盡的語言可能性拆解為有限機率的文字接龍",
+                    "自迴歸生成策略 (Autoregressive Generation) 在文字與影像的運用",
+                    "開源 LLM 本地部屬工具 LM Studio 的使用與模型對比"
+                ]
+            },
+            {
+                id: "deck-8",
+                title: "8.大型語言模型 (2)",
+                file: "8.大型語言模型 (2).pptx",
+                description: "深入講解大型語言模型 (LLM) 的技術運作機制，從 Token 的機率採樣、預訓練、督導式微調 (SFT) 到基於人類回饋的強化學習 (RLHF)。本章提供了提示詞工程技巧（Chain of Thought 思考、資訊灌輸等）及微調方法（LoRA參數低秩適應）。",
+                topics: [
+                    "ChatGPT 與 GPT 的完整名稱意義 (Generative Pre-trained Transformer)",
+                    "LLM 核心運作：文字接龍、Token 組成、採樣概率與溫度控制",
+                    "語言模型三大訓練階段：預訓練 (Pre-train)、微調 (Fine-tune)、人類回饋強化學習 (RLHF)",
+                    "提示詞工程 (Prompt Engineering) 優化技巧與自動提示詞生成 (APE)",
+                    "外部工具串接：網頁搜尋、寫程式代碼運行、圖片生成工具調用",
+                    "Agent 自主規劃、反省 (Constitutional AI, DERA) 與環境交互",
+                    "LLM Fine-tune 原理與低負載參數適應技術 LoRA (Low-Rank Adaptation)"
+                ]
+            },
+            {
+                id: "deck-9",
+                title: "9.圖片生成",
+                file: "9.圖片生成.pptx",
+                description: "探討機器如何從單純的文字像素「腦補」出大量細節圖像。本簡報快速掃描了四類經典的圖像生成深度學習模型，包含 VAE 自編碼器、流模型、擴散模型與生成對抗網路 (GAN)，並附帶了多個 Google Colab 的直觀實作連結。",
+                topics: [
+                    "文字生成 vs 圖像生成的維度挑戰 (256x256 圖像具有 65,536 個獨立像素)",
+                    "影像自迴歸生成（Image GPT）的優勢與限制",
+                    "四大類影像生成模型原理解析與對比：",
+                    "1. VAE (變分自編碼器，含 Encoder / Decoder 架構)",
+                    "2. Flow-based Models (基於流的可逆自編碼結構)",
+                    "3. Diffusion Models (擴散模型，含加噪與去噪重構過程)",
+                    "4. GAN (生成對抗網路，包含生成器與判別器的博弈鬥爭)",
+                    "進階 GAN 實作：DCGAN (替換為CNN架構) 與 Cycle GAN 圖像風格遷移",
+                    "課堂實作連結與 Colab 程式碼操作指引"
+                ]
+            },
+            {
+                id: "deck-10",
+                title: "10. AI自主運行",
+                file: "10. AI自主運行.pptx",
+                description: "本章主要探討 AI 代理 (Agent) 的自主運作能力，即將大任務分解為子任務進行自主規劃的核心策略。後半部分著重於 FrugalGPT 技術，分析如何透過提示詞優化、快取與多模型串聯級聯，在不犧牲準確率的前提下降低 90% 的 API 運行成本。",
+                topics: [
+                    "AI Agent 自主運行的核心理念：讓機器學會自動拆解任務並『做計畫』",
+                    "自主代理知名開源框架：AutoGPT, BabyAGI, AgentGPT, Godmode",
+                    "任務規劃研究：Re3 遞迴提示修正、Zero-Shot Planners 動作對應機制",
+                    "Hugging GPT (Jarvis) 與 LLM 解決電腦指令操作的流程",
+                    "FrugalGPT 模型成本控制與效能提升三大精華策略：",
+                    "1. Prompt Adaptation (提示詞適應與縮短輸入)",
+                    "2. LLM Approximation (快取快答快顯 Completion Cache)",
+                    "3. LLM Cascade (模型串聯級聯，強弱模型互補機制，用 20% 成本超越單一模型)"
+                ]
+            },
+            {
+                id: "deck-12",
+                title: "12. Google Antigravity Cli",
+                file: "12. Google Antigravity Cli.pptx",
+                description: "介紹 Google Antigravity CLI 的官方指南與實作。透過 PowerShell 安裝 agy 指令，利用 CLI 與 AI 代理進行代碼協作。包含如何編寫個人網站、整理課程作業、定義 `.agents` 以載入 Anthropics 的 skills (技能)，以及將最終作品推送到 GitHub Pages 上發布。",
+                topics: [
+                    "Antigravity CLI 安裝與 PowerShell 基本操作 (`ls`, `cd`, `mkdir`)",
+                    "使用 `agy` 啟動 AI 代理交互命令介面",
+                    "實作範例一：個人形象網站生成與藉由 Markdown (`@`標記) 提供個人簡歷修改網頁",
+                    "實作範例二：進度追蹤與章節重點網頁的任務整理",
+                    "擴充 AI Agent 核心架構：新增 `.agents/agents.md` 自定義助理人設",
+                    "載入 Agent 技能 (Skills)：獲取 Skills 代碼包並放到專案路記中",
+                    "透過斜線指令 (如 `/pptx`, `/review`) 觸發 AI 預定義工作技能",
+                    "程式碼保存與發布：GitHub 帳號配置與 GitHub Pages 靜態網頁託管步驟"
+                ]
+            },
+            {
+                id: "deck-agent",
+                title: "AI agent tool 與 skills (2)",
+                file: "AI agent tool 與 skills (2).pptx",
+                description: "聚焦於 AI Agent 的工具 (Tool) 與技能 (Skill) 設計。明確區分了「Tool (單一原子操作)」與「Skill (高階複合業務邏輯)」的本質差異。提供實作天氣查詢工具、PDF 內容問答工具以及程式碼審查技能的開發邏輯，並說明了期末分組 Agent 的實作細則。",
+                topics: [
+                    "什麼是 AI Agent：具備自主決策並呼叫工具完成任務的智慧體",
+                    "工具 (Tool) 的三要素：名稱 (Name)、功能描述 (Description)、參數 (Parameters)",
+                    "Tool 設計的五大核心原則：單一職責、清晰描述、明確參數、錯誤處理、回傳文字",
+                    "當堂 Tool 實作 1：Gemini 連接 wttr.in 的即時天氣查詢",
+                    "當堂 Tool 實作 2：讀取本地 PDF 檔案內容的處理工具",
+                    "Tool (工具) 與 Skill (技能) 的階級定義與關係",
+                    "高階 Skill 設計：如「比較兩個城市天氣」與「根據多個 PDF 回答問題」的邏輯串聯",
+                    "自訂 Skill 開發：在 `.agents/skills/` 中放入 `SKILL.md` 的運作細節",
+                    "分組實作：挑選應用主題，動手打造專屬的小組 AI Agent 開發項目"
+                ]
+            }
+        ];
+
+        // 選擇題測驗資料庫
+        const quizDatabase = {
+            "deck-10": {
+                title: "10. AI自主運行 測驗",
+                questions: [
+                    {
+                        question: "AI 自主運行中的「規劃 (Planning)」核心理念是指什麼？",
+                        options: [
+                            "機器直接給出最終答案，不進行任何任務拆解",
+                            "將一個大任務拆解成一連串子任務並逐步執行以獲得結果",
+                            "限制 AI 只能進行對話，不能使用外部工具",
+                            "直接針對 LLM 的基礎參數進行暴力訓練"
+                        ],
+                        answer: 1,
+                        explanation: "根據投影片，自主運行的核心是『把大任務拆解成一連串的小任務，也就是讓機器做計畫』。"
+                    },
+                    {
+                        question: "以下哪一個是投影片中提及的自主代理人（Autonomous Agent）開源框架？",
+                        options: ["TensorBoard", "GitHub Copilot", "BabyAGI", "PyTorch Lightning"],
+                        answer: 2,
+                        explanation: "投影片第 6 頁列出了熱門的自主運行框架：AutoGPT、AgentGPT、BabyAGI 與 Godmode。"
+                    },
+                    {
+                        question: "以下哪一項「不屬於」 FrugalGPT 所提出的三大核心模型成本優化策略？",
+                        options: [
+                            "Prompt Adaptation (縮短/適應輸入提示)",
+                            "LLM Approximation (模型近似/快取快答)",
+                            "LLM Cascade (模型級聯/強弱搭配)",
+                            "LoRA Fine-tuning (低秩適應微調)"
+                        ],
+                        answer: 3,
+                        explanation: "FrugalGPT 主要提供的是即插即用的 API 調用層面優化，包含 Prompt Adaptation、LLM Approximation 與 LLM Cascade，不涉及對大型語言模型的 LoRA 微調。"
+                    },
+                    {
+                        question: "FrugalGPT 中的 LLM Cascade（模型級聯）策略，其核心工作理念是什麼？",
+                        options: [
+                            "簡單問題先交給便宜模型解答，若評估器分數不夠高（難題）時，才逐級交給強而貴的模型",
+                            "同時呼叫十個不同的 LLM API，取其回覆的平均字符長度",
+                            "在本地利用 GPU 重新訓練一個小型的 Cascade 權重矩陣",
+                            "將所有大任務一次性餵給 GPT-4 進行暴力回答，完全不使用便宜模型"
+                        ],
+                        answer: 0,
+                        explanation: "LLM Cascade 遵循『殺雞不用牛刀』理念，將簡單問題在第一階段用便宜模型解出，只有難題才傳給 GPT-4 等高級模型，從而兼顧高準確率與超低成本。"
+                    },
+                    {
+                        question: "關於 LLM API Key 的選擇與試用，投影片中給出什麼建議？",
+                        options: [
+                            "免費的 api key（如 Gemini / NIM）有足夠的高上限，非常適合作為正式商業部署",
+                            "完全不建議使用任何付費 API Key",
+                            "免費的 api key 只適合開發試用，實際應用時仍強烈建議使用付費 Key",
+                            "免費的 API Key 與付費 Key 在連線限制與額度上完全一樣"
+                        ],
+                        answer: 2,
+                        explanation: "投影片最後一頁說明，免費的 API Key（如 Gemini / Nvidia NIM）只適合試用，建議實際開發時使用付費的 API Key 以確保速率限制與系統穩定度。"
+                    }
+                ]
+            },
+            "deck-12": {
+                title: "12. Google Antigravity CLI 測驗",
+                questions: [
+                    {
+                        question: "使用 PowerShell 安裝完 Google Antigravity CLI 之後，必須執行什麼動作才能開始正常輸入指令？",
+                        options: ["重新啟動電腦", "重新啟動 PowerShell 視窗", "安裝 Node.js 與 Python", "啟用 Windows 系統開發者模式"],
+                        answer: 1,
+                        explanation: "投影片第 3 頁註明，『安裝完需重新啟動 PowerShell』以重新加載環境變數路徑。"
+                    },
+                    {
+                        question: "在 Antigravity CLI 中，啟動並呼叫 AI 代理人的指令是什麼？",
+                        options: ["agy", "run-agent", "start-ai", "antigravity-start"],
+                        answer: 0,
+                        explanation: "確認安裝路徑後，在終端機輸入指令「 agy 」即可啟動 Antigravity 交互介面。"
+                    },
+                    {
+                        question: "在 CLI 的輸入框中，若想標記並讓 AI 讀取專案資料夾內的特定檔案 (例如 markdown 或 pdf)，應該使用什麼符號？",
+                        options: ["使用「 # 」符號", "使用「 @ 」符號", "使用「 $ 」符號", "使用「 * 」符號"],
+                        answer: 1,
+                        explanation: "投影片說明，在對話時可以使用「 @ 」來標記與指定資料夾內想給 AI 讀取或參考的檔案。"
+                    },
+                    {
+                        question: "如果想在專案中自訂 AI Agent 的助理人設 (System Prompt)，應該建立哪個檔案？",
+                        options: [
+                            "在專案根目錄下新建 `system.config`",
+                            "在專案資料夾中建立子資料夾 `.agents` 並在內新增 `agents.md`",
+                            "直接修改 `C:/Users/User/.gemini/` 底下的全域設定",
+                            "在 HTML 網頁的 `<meta>` 標籤中設定"
+                        ],
+                        answer: 1,
+                        explanation: "參考簡報第 11 頁，在專案內建立 `.agents` 目錄並新增 `agents.md`，即可修改助理的運作性格與任務目標。"
+                    },
+                    {
+                        question: "要呼叫已加入專案的自定義技能（Skill）時，應該在輸入框內鍵入什麼格式？",
+                        options: ["@(技能名稱)", "#(技能名稱)", "/(技能名稱)", "!(技能名稱)"],
+                        answer: 2,
+                        explanation: "投影片第 14 頁說明，Skill 的使用方法是直接在輸入框輸入「 /(技能名稱) 」（例如 `/pptx`）。"
+                    }
+                ]
+            },
+            "deck-6": {
+                title: "6. 智慧教育與智慧金融 測驗",
+                questions: [
+                    {
+                        question: "在智慧教育的核心特性「個性化學習」中，AI 主要分析與學習的特徵不包括下列哪一項？",
+                        options: [
+                            "學習行為（例如學習時間、學習活動）與學習風格",
+                            "互動數據、情感參與與學習歷史紀錄",
+                            "學生的家庭年收入與父母職業背景",
+                            "自適應學習路徑的即時調整與推薦"
+                        ],
+                        answer: 2,
+                        explanation: "智慧教育分析偏重於學習者的行為、互動、風格、成績歷史與自適應學習表現，學生的家庭背景非推薦算法主要探討的學習特徵。"
+                    },
+                    {
+                        question: "應用於遠距教育與會議重構的 AI 技術中，ASR 的完整中文意思是什麼？",
+                        options: [
+                            "自動語音辨識 (Automatic Speech Recognition)",
+                            "光學字元辨識 (Optical Character Recognition)",
+                            "自適應路徑推薦 (Adaptive System Recommendation)",
+                            "自動故事描述 (Auto Story Representation)"
+                        ],
+                        answer: 0,
+                        explanation: "ASR 的全稱是 Automatic Speech Recognition，即自動語音辨識（如 Google Speech-to-Text 與 OpenAI Whisper）。"
+                    },
+                    {
+                        question: "智慧金融相較於傳統金融，在「服務主體」與「演化動力」上有何顯著差異？",
+                        options: [
+                            "智慧金融為一對一服務關係，銀行處於支配地位",
+                            "智慧金融為多對一服務（多機構共同體）、用戶主導，且永遠處在自組織的動態調整中",
+                            "智慧金融處於相對靜態，資訊獲取通道通常不流暢",
+                            "智慧金融每個機構都是獨立封閉完成營銷，無節點合作"
+                        ],
+                        answer: 1,
+                        explanation: "投影片第 28 頁表格明確對比，智慧金融是『多對一合作關係，用戶主導核心，自組織動態演化』。"
+                    },
+                    {
+                        question: "智慧金融主要是建立在哪兩大關鍵核心技術的技術融合基礎上？",
+                        options: [
+                            "金融物聯網 與 金融雲端計算",
+                            "行動支付 與 簡訊帳單",
+                            "虛擬貨幣 與 去中心化金融",
+                            "語音聽寫 與 Netflix 預測演算法"
+                        ],
+                        answer: 0,
+                        explanation: "簡報第 30 頁說明，智慧金融是建立在『金融物聯網與金融雲計算的技術融合為基礎』。"
+                    },
+                    {
+                        question: "小組期中報告「人工智慧學術文獻比較與分析」中，投影片「末頁」有什麼硬性排版要求？",
+                        options: [
+                            "必須放上各論文的程式碼 Colab 連結",
+                            "必須特別註明「各組員之具體貢獻與分工比例」",
+                            "必須貼上指導教授的簽名照",
+                            "必須詳細估算調用 GPT-4 API 的 token 費用金額"
+                        ],
+                        answer: 1,
+                        explanation: "投影片第 43 頁（期中報告說明）最後一行寫道：『須於簡報末頁註明各組員之具體貢獻與分工比例』。"
+                    }
+                ]
+            },
+            "deck-7": {
+                title: "7. 生成式AI 測驗",
+                questions: [
+                    {
+                        question: "下列關於「生成式人工智慧（Generative AI）」的定義，何者正確？",
+                        options: [
+                            "機器專門在有限選項中進行劃分，如分類貓或狗",
+                            "機器能夠自動產生複雜且具有結構的物件（如文章、影像、聲音）",
+                            "不屬於機器學習技術的一種",
+                            "僅能用人工硬編碼引導而無法自動找出參數"
+                        ],
+                        answer: 1,
+                        explanation: "生成式 AI 的定義是機器產生複雜有結構的物件。而從有限選項中做選擇則屬於『分類 (Classification)』，並非生成式 AI。"
+                    },
+                    {
+                        question: "深度學習（Deep Learning）與機器學習（Machine Learning）的關係為何？",
+                        options: [
+                            "深度學習是機器學習技術的其中一種手段",
+                            "兩者完全無關，深度學習比機器學習更簡單",
+                            "深度學習是人工計算參數，機器學習是自動計算",
+                            "機器學習是深度學習底下的子分支"
+                        ],
+                        answer: 0,
+                        explanation: "投影片中圖示說明：機器學習是手段，深度學習是機器學習中更厲害的一種技術手段（包含神經網路）。"
+                    },
+                    {
+                        question: "ChatGPT 與 Stable Diffusion 這類生成式模型在生成內容時，核心通常採取什麼策略？",
+                        options: [
+                            "一次到位生成所有細節的非迴歸策略",
+                            "依照某種固定順序進行各個擊破的自迴歸（Autoregressive）策略",
+                            "隨機在不同位置無序地生成物件",
+                            "完全排除文字接龍的靜態預測"
+                        ],
+                        answer: 1,
+                        explanation: "投影片第 13-14 頁提到，生成策略通常是將大任務拆解成一連串的接龍，依照某種固定的順序生成，稱為 Autoregressive Generation。"
+                    },
+                    {
+                        question: "寫一個標題為「關於 52 赫茲，我想說的是」的文章，機器需要從近乎無窮的可能中找出適當的組合。這代表生成式 AI 具有什麼特徵？",
+                        options: ["純粹複製能力", "創造力 (Creativity)", "資料分類力", "算力限制"],
+                        answer: 1,
+                        explanation: "機器需要能夠產生在訓練時從來沒有看過的東西，需要創造全新的句子，也就是需要有『創造力』。"
+                    },
+                    {
+                        question: "在本地電腦中想要測試與運行開源的大型語言模型（LLM）時，投影片推薦使用什麼開源軟體？",
+                        options: ["LM Studio", "VS Code", "GitHub Desktop", "Docker Desktop"],
+                        answer: 0,
+                        explanation: "簡報最後一頁介紹了 LM Studio：它可以 Discover, download, and run local LLMs，部署屬於自己的本地端 LLM。"
+                    }
+                ]
+            },
+            "deck-8": {
+                title: "8. 大型語言模型 測驗",
+                questions: [
+                    {
+                        question: "為什麼英文的「Token」通常不直接等於一個英文單字？",
+                        options: [
+                            "因為單字數量無法窮舉，且不同語言模型的 Token 化規則通常不相同",
+                            "因為 LLM 不能理解英文單字的完整意義",
+                            "因為 Token 的運算速度比單字快十倍",
+                            "為了增加計算 API 費用的複雜度"
+                        ],
+                        answer: 0,
+                        explanation: "投影片第 7 頁指出，英文 Token 不等於單字，是因為英文單字無窮無盡無法全數收錄於詞表中，因此會切分為次字詞 (Subwords)。"
+                    },
+                    {
+                        question: "在 ChatGPT 生成文字接龍時，為什麼需要引入隨機的「擲骰子（機率採樣）」機制？",
+                        options: [
+                            "為了隨機減少 API 的計算費用",
+                            "防止每次都選擇機率最大字所導致的文字退化與重複問題，使回答更自然多變",
+                            "為了讓模型強迫產生 Python 代碼",
+                            "因為神經網路內部沒有辦法做精確計算"
+                        ],
+                        answer: 1,
+                        explanation: "投影片第 9 頁提到，如果每次都選概率最大的字會導致 Neural Text Degeneration (文字退化與跳針重複)，擲骰子能帶來更多樣化的回答。"
+                    },
+                    {
+                        question: "大型語言模型訓練階段中的「預訓練 (Pre-training)」主要是做什麼？",
+                        options: [
+                            "使用大量標註好的對話問答集進行針對性微調",
+                            "在無標註的龐大網路文本上進行自督導學習，學習文字接龍的通識知識",
+                            "使用人類反饋對模型回答打分，建立對齊機制",
+                            "將 Transformer 模型中所有不重要的權重全部刪除"
+                        ],
+                        answer: 1,
+                        explanation: "預訓練是模型建立常識與語言結構的基石階段，在無標註的大量文本資料中進行（自督導學習）。"
+                    },
+                    {
+                        question: "EJ Hu 在 2021 年提出的 LoRA 參數微調技術，其主要運作架構為何？",
+                        options: [
+                            "更新預訓練模型中所有的參數",
+                            "凍結原始預訓練權重，只訓練新增的低秩旁路分解矩陣 A 和 B",
+                            "僅進行提示詞修改，完全不更新任何的參數矩陣",
+                            "利用強化學習將模型大小壓縮 100 倍"
+                        ],
+                        answer: 1,
+                        explanation: "LoRA (Low-Rank Adaptation) 的做法是凍結原始模型權重，並僅訓練新的分解矩陣 WA 與 WB (ΔW = WA * WB)，在不損害關鍵資訊下大大降低微調所需的記憶體。"
+                    },
+                    {
+                        question: "作業「AI 故事生成」的要求中，下列何者「並非」作業規定的要點？",
+                        options: [
+                            "故事長度約為 5000 字左右",
+                            "每個故事段落需附上一張 AI 生成的圖片",
+                            "最終必須轉成 PDF 格式提交",
+                            "故事必須使用 LM Studio 本地生成，且不能使用任何 GPT 模型"
+                        ],
+                        answer: 3,
+                        explanation: "作業規定字數、插圖與 PDF 格式，但並無限定一定要在本地端 LM Studio 跑故事，可以使用常見的 LLM 模型輔助生成。"
+                    }
+                ]
+            },
+            "deck-9": {
+                title: "9. 圖片生成 測驗",
+                questions: [
+                    {
+                        question: "文字生成與影像生成在維度上的主要挑戰在於何處？",
+                        options: [
+                            "文字生成需要處理色彩空間問題",
+                            "影像具有極大像素點（例如 256x256 有 65,536 個像素），機器需要大量細節「腦補」",
+                            "擴擴散模型完全不支援文字生成的對齊",
+                            "影像生成不能使用任何類神經網路"
+                        ],
+                        answer: 1,
+                        explanation: "影像像素極多且複雜，不像文字是離散且有限的符號序列，機器在生成影像時必須進行大量像素細節的預測（腦補）。"
+                    },
+                    {
+                        question: "VAE（變分自編碼器，Variational Autoencoder）主要包含哪兩個核心模組？",
+                        options: [
+                            "生成器 (Generator) 與 判別器 (Discriminator)",
+                            "編碼器 (Encoder) 與 解碼器 (Decoder)",
+                            "加噪器 (Noise) 與 去噪器 (Denoise)",
+                            "常態分佈器 與 逆常態分佈器"
+                        ],
+                        answer: 1,
+                        explanation: "VAE 承襲自 Autoencoder 結構，核心包含將高維影像編碼為隱空間變數的 Encoder，以及將隱空間變數重建回原圖的 Decoder。"
+                    },
+                    {
+                        question: "關於「擴散模型（Diffusion Model）」的影像重構機制，下列敘述何者正確？",
+                        options: [
+                            "它是透過生成器與判別器博弈而生",
+                            "它在訓練時先將圖片逐步「加噪」，生成時則逐步進行反向的「去噪」重構",
+                            "它是將所有像素在一微秒內一次到位預測完畢的流模型",
+                            "它不屬於任何影像生成模型"
+                        ],
+                        answer: 1,
+                        explanation: "擴散模型運作是在影像上多次加上微小噪聲（Forward process），再訓練網路進行逐步噪聲估計與去除（Reverse denoise process）以生成影像。"
+                    },
+                    {
+                        question: "GAN（生成對抗網路）的兩大博弈競爭角色分別是？",
+                        options: [
+                            "編碼網路 與 解碼網路",
+                            "加噪網路 與 去噪網路",
+                            "生成網路 (Generator) 與 判別網路 (Discriminator)",
+                            "流網路 與 快取網路"
+                        ],
+                        answer: 2,
+                        explanation: "GAN 包含 Generator（負責製造假圖騙過判別器）與 Discriminator（負責分辨真圖與假圖），兩者在相互對抗中提升品質。"
+                    },
+                    {
+                        question: "Cycle GAN 模型在實務應用上，最出名的是什麼場景？",
+                        options: ["文字故事自動生成", "聲音克隆與修音", "無監督的影像風格轉換（例如馬與斑馬、照片變名畫）", "部署本地 LLM 模型的速度優化"],
+                        answer: 2,
+                        explanation: "Cycle GAN 用於學習兩個未配對影像域之間的映射，典型範例即是風格轉換與季節變換。"
+                    }
+                ]
+            },
+            "deck-agent": {
+                title: "AI Agent 工具與技能 測驗",
+                questions: [
+                    {
+                        question: "在 AI Agent 系統中，什麼是「工具 (Tool)」？",
+                        options: [
+                            "Agent 內部不可修改的權重矩陣",
+                            "Agent 可以呼叫以與外部世界互動的函式或 API",
+                            "專門用來打包 Python 代碼的安裝檔",
+                            "用於編輯 index.html 的 IDE 程式"
+                        ],
+                        answer: 1,
+                        explanation: "Tool 即是 AI Agent 用以克服知識時效性、執行外部計算或操作的函式，是 Agent 與外界橋接的手段。"
+                    },
+                    {
+                        question: "一個設計優良的 Tool（工具）通常包含哪三個要素？",
+                        options: [
+                            "名稱 (Name)、功能描述 (Description)、參數 (Parameters)",
+                            "大小 (Size)、價格 (Price)、調用次數 (Calls)",
+                            "IP 位址、資料庫密碼、Token 金額",
+                            "輸入框、輸出框、確認按鈕"
+                        ],
+                        answer: 0,
+                        explanation: "投影片第 4 頁說明，每個 Tool 包含要素：1.名稱 2.描述（讓Agent判斷何時使用） 3.參數（呼叫所需資料）。"
+                    },
+                    {
+                        question: "下列何者「不屬於」簡報所提到的 Tool（工具）設計原則？",
+                        options: [
+                            "單一職責：一個 Tool 只做一件事",
+                            "清楚描述：方便 Agent 根據描述推理何時調用",
+                            "錯誤處理：呼叫失敗時回傳有意義的錯誤說明",
+                            "複雜回傳：盡量回傳複雜的二進位檔以增加資訊量"
+                        ],
+                        answer: 3,
+                        explanation: "Tool 的設計原則（Slide 5）要求回傳值通常為「字串 / 文字」，以便 LLM 能夠直接閱讀、理解與繼續執行推理。"
+                    },
+                    {
+                        question: "在 AI Agent 架構中，「技能 (Skill)」與「工具 (Tool)」有何本質上的高低階層差異？",
+                        options: [
+                            "Tool 是單一原子操作（如查詢天氣）；Skill 是更高階的複合業務（如調用多個 Tool 完成天氣對比與結論）",
+                            "Skill 是硬體架構，Tool 是軟體代碼",
+                            "Tool 屬於高層級邏輯，Skill 是低層級指令",
+                            "兩者完全是同義詞，沒有任何功能與階級上的差別"
+                        ],
+                        answer: 0,
+                        explanation: "Tool 是原子操作，而 Skill 代表 Agent 運用一個或多個 Tool 搭配策略與推理，來完成複合、複雜任務的能力。"
+                    },
+                    {
+                        question: "分組實作的專案中，要將自定義的 Skill（如前端架構設計師技能）加入至 Antigravity CLI 專案，應在專案資料夾建立何種目錄結構？",
+                        options: [
+                            "`.agents/skills/(技能名稱)/`",
+                            "`assets/skills/(技能名稱)/`",
+                            "`Desktop/project2/skills/`",
+                            "`.gemini/antigravity-cli/skills/`"
+                        ],
+                        answer: 0,
+                        explanation: "參考簡報第 19 頁，必須在專案中建立 `.agents/skills/(技能名稱)`，並在該目錄下放入 `SKILL.md`。"
+                    }
+                ]
+            }
+        };
+
+        // 測驗系統當前狀態變數
+        let activeQuizDeckId = null;
+        let currentQuestionIndex = 0;
+        let userSelectedAnswers = []; // 存使用者在各題選的 index
+        let quizHighScores = {}; // 存最高分，格式: { 'deck-10': 100, ... }
+
+        // 初始化自我測驗側邊欄
+        function renderQuizSidebar() {
+            const sidebar = document.getElementById("quizSidebarContainer");
+            sidebar.innerHTML = "";
+
+            // 讀取 localStorage 中已有的最高分紀錄
+            const savedScores = localStorage.getItem("project2_quiz_highscores");
+            if (savedScores) {
+                try { quizHighScores = JSON.parse(savedScores); } catch(e){}
+            }
+
+            courseDecks.forEach(deck => {
+                // 排除沒有設定測驗的 deck（例如部分重複的CLI簡報，我們保留 deck-10, deck-12, deck-6, deck-7, deck-8, deck-9, deck-agent）
+                if (!quizDatabase[deck.id]) return;
+
+                const btn = document.createElement("button");
+                btn.className = "deck-sidebar-item";
+                btn.id = `quiz-sidebar-${deck.id}`;
+                btn.onclick = () => selectQuiz(deck.id);
+
+                const hs = quizHighScores[deck.id] !== undefined ? `${quizHighScores[deck.id]} 分` : "無歷史紀錄";
+
+                btn.innerHTML = `
+                    <h4>${deck.title} 測驗</h4>
+                    <span><i class="fa-solid fa-trophy"></i> 個人最高分：${hs}</span>
+                `;
+                sidebar.appendChild(btn);
+            });
+        }
+
+        // 選擇某個測驗
+        function selectQuiz(deckId) {
+            activeQuizDeckId = deckId;
+            currentQuestionIndex = 0;
+            userSelectedAnswers = [];
+
+            // 切換 sidebar active
+            document.querySelectorAll("#quizSidebarContainer .deck-sidebar-item").forEach(item => item.classList.remove("active"));
+            const sidebarBtn = document.getElementById(`quiz-sidebar-${deckId}`);
+            if (sidebarBtn) sidebarBtn.classList.add("active");
+
+            const mainContainer = document.getElementById("quizMainContentContainer");
+            const quiz = quizDatabase[deckId];
+            
+            const hs = quizHighScores[deckId] !== undefined ? `${quizHighScores[deckId]} 分` : "無";
+
+            mainContainer.innerHTML = `
+                <div class="quiz-start-screen">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.8rem;">${quiz.title}</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 450px; margin-left: auto; margin-right: auto;">
+                        本測驗共有 5 題單選題，主要評估您對「${quiz.title}」課程投影片核心重點內容的掌握程度。提交後將提供詳細題目解析！
+                    </p>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; max-width: 300px; margin: 0 auto 2rem;">
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">目前個人歷史最高紀錄</span>
+                        <span class="high-score-tag" style="font-size: 1.2rem;">${hs}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="startQuizQuestions()">
+                        <i class="fa-solid fa-play"></i> 開始進行測驗
+                    </button>
+                </div>
+            `;
+        }
+
+        // 開始進行問答
+        function startQuizQuestions() {
+            userSelectedAnswers = new Array(quizDatabase[activeQuizDeckId].questions.length).fill(null);
+            renderQuizQuestion(0);
+        }
+
+        // 渲染題目
+        function renderQuizQuestion(index) {
+            currentQuestionIndex = index;
+            const mainContainer = document.getElementById("quizMainContentContainer");
+            const quiz = quizDatabase[activeQuizDeckId];
+            const qData = quiz.questions[index];
+            const totalQs = quiz.questions.length;
+
+            // 計算進度條比例
+            const progressPercent = Math.round(((index + 1) / totalQs) * 100);
+
+            // 產生選項按鈕 HTML
+            let optionsHTML = "";
+            const optionPrefix = ["A", "B", "C", "D"];
+            qData.options.forEach((opt, oIdx) => {
+                const isSelected = userSelectedAnswers[index] === oIdx;
+                optionsHTML += `
+                    <button class="option-button ${isSelected ? 'selected' : ''}" onclick="selectQuizOption(${oIdx})">
+                        <div class="option-indicator">${optionPrefix[oIdx]}</div>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+
+            mainContainer.innerHTML = `
+                <div class="quiz-progress-wrapper">
+                    <span>題目第 ${index + 1} / ${totalQs} 題</span>
+                    <span style="font-weight: 700; color: var(--color-accent);">${progressPercent}%</span>
+                </div>
+                <div class="quiz-progress-bar-bg">
+                    <div class="quiz-progress-bar-fill" style="width: ${progressPercent}%;"></div>
+                </div>
+                <br>
+                <div class="question-text">
+                    ${index + 1}. ${qData.question}
+                </div>
+                <div class="options-list">
+                    ${optionsHTML}
+                </div>
+                <div class="quiz-nav-buttons">
+                    <button class="btn" onclick="navigateQuestion(-1)" ${index === 0 ? 'disabled style="opacity:0.3; cursor:not-allowed;"' : ''}>
+                        <i class="fa-solid fa-arrow-left"></i> 上一題
+                    </button>
+                    
+                    ${index === totalQs - 1 ? `
+                        <button class="btn btn-primary" onclick="submitQuiz()">
+                            <i class="fa-solid fa-paper-plane"></i> 提交測驗
+                        </button>
+                    ` : `
+                        <button class="btn btn-primary" onclick="navigateQuestion(1)">
+                            下一題 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    `}
+                </div>
+            `;
+        }
+
+        // 選擇答案選項
+        function selectQuizOption(optionIndex) {
+            userSelectedAnswers[currentQuestionIndex] = optionIndex;
+            
+            // 重新刷新當前題目頁面更新選擇狀態
+            renderQuizQuestion(currentQuestionIndex);
+        }
+
+        // 上下題導覽
+        function navigateQuestion(direction) {
+            const nextIdx = currentQuestionIndex + direction;
+            const quiz = quizDatabase[activeQuizDeckId];
+            if (nextIdx >= 0 && nextIdx < quiz.questions.length) {
+                renderQuizQuestion(nextIdx);
+            }
+        }
+
+        // 提交測驗並計算結果
+        function submitQuiz() {
+            // 檢查是否有未答題目
+            const unansIdx = userSelectedAnswers.findIndex(ans => ans === null);
+            if (unansIdx !== -1) {
+                alert(`您還有第 ${unansIdx + 1} 題尚未作答，請完成所有題目後再提交！`);
+                renderQuizQuestion(unansIdx);
+                return;
+            }
+
+            const quiz = quizDatabase[activeQuizDeckId];
+            let score = 0;
+            const scorePerQ = 100 / quiz.questions.length;
+
+            let reviewHTML = "";
+            const optionPrefix = ["A", "B", "C", "D"];
+
+            quiz.questions.forEach((q, idx) => {
+                const userAnsIdx = userSelectedAnswers[idx];
+                const isCorrect = userAnsIdx === q.answer;
+                if (isCorrect) {
+                    score += scorePerQ;
+                }
+
+                reviewHTML += `
+                    <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="review-question">
+                            ${idx + 1}. ${q.question}
+                            <span style="float: right; color: ${isCorrect ? 'var(--color-success)' : 'var(--color-danger)'};">
+                                <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                                ${isCorrect ? '答對' : '答錯'}
+                            </span>
+                        </div>
+                        <div class="review-user-ans">
+                            您的答案：${optionPrefix[userAnsIdx]}. ${q.options[userAnsIdx]}
+                            ${isCorrect ? '' : `<br><span class="correct-label">正確答案：${optionPrefix[q.answer]}. ${q.options[q.answer]}</span>`}
+                        </div>
+                        <div class="review-explanation">
+                            <strong><i class="fa-solid fa-magnifying-glass"></i> 解析說明：</strong><br>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 存入最高分
+            const currentHighScore = quizHighScores[activeQuizDeckId] || 0;
+            if (score > currentHighScore) {
+                quizHighScores[activeQuizDeckId] = score;
+                localStorage.setItem("project2_quiz_highscores", JSON.stringify(quizHighScores));
+                renderQuizSidebar(); // 更新左側選單的最高分文字顯示
+            }
+
+            // 渲染結果畫面
+            const isPass = score >= 60;
+            const mainContainer = document.getElementById("quizMainContentContainer");
+            mainContainer.innerHTML = `
+                <div style="text-align: center;">
+                    <h2 style="font-size: 1.5rem; font-weight: 800;">${quiz.title} 結果報告</h2>
+                    
+                    <div class="results-score-circle ${isPass ? 'pass' : 'fail'}">
+                        ${score}
+                    </div>
+                    
+                    <h3 style="font-size: 1.2rem; color: ${isPass ? 'var(--color-success)' : 'var(--color-danger)'}; font-weight: 800; margin-bottom: 0.5rem;">
+                        ${isPass ? '恭喜及格！您掌握了本章節的核心重點！' : '不及格，建議再次細讀投影片大綱與內容。'}
+                    </h3>
+                    <p style="color: var(--text-secondary); max-width: 450px; margin: 0 auto 1.5rem;">
+                        自我挑戰成功！您可以點閱下方詳細題目解析來釐清觀念。
+                    </p>
+                    
+                    <button class="btn btn-primary" onclick="selectQuiz('${activeQuizDeckId}')">
+                        <i class="fa-solid fa-rotate-right"></i> 重新測驗一次
+                    </button>
+                    
+                    <div class="results-review-list">
+                        <h4 style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 1rem;"><i class="fa-solid fa-list-check"></i> 題目評析與檢討</h4>
+                        ${reviewHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+
+        // ==================== 頁面初次載入啟動 ====================
+        function initData() {
+            // 作業追蹤
+            const savedData = localStorage.getItem("project2_assignments");
+            if (savedData) {
+                try { assignments = JSON.parse(savedData); } catch (e) { assignments = [...defaultAssignments]; }
+            } else {
+                assignments = [...defaultAssignments];
+                saveData();
+            }
+            renderDashboard();
+            
+            // 課程內容瀏覽
+            renderBrowserSidebar();
+            selectDeck(courseDecks[0].title);
+
+            // 測驗系統初始化
+            renderQuizSidebar();
+            // 預設選第一個有測驗的主題
+            selectQuiz("deck-10");
+        }
+
+        // 保存作業進度
+        function saveData() {
+            localStorage.setItem("project2_assignments", JSON.stringify(assignments));
+        }
+
+        // 頁面主分頁切換
+        function switchMainTab(tabName) {
+            const trackerBtn = document.getElementById("tabTracker");
+            const browserBtn = document.getElementById("tabBrowser");
+            const quizBtn = document.getElementById("tabQuiz");
+            
+            const trackerSec = document.getElementById("trackerSection");
+            const browserSec = document.getElementById("browserSection");
+            const quizSec = document.getElementById("quizSection");
+
+            // 移除所有 active 標記並隱藏區塊
+            trackerBtn.classList.remove("active");
+            browserBtn.classList.remove("active");
+            quizBtn.classList.remove("active");
+            trackerSec.style.display = "none";
+            browserSec.style.display = "none";
+            quizSec.style.display = "none";
+
+            if (tabName === "tracker") {
+                trackerBtn.classList.add("active");
+                trackerSec.style.display = "block";
+                renderDashboard();
+            } else if (tabName === "browser") {
+                browserBtn.classList.add("active");
+                browserSec.style.display = "block";
+            } else if (tabName === "quiz") {
+                quizBtn.classList.add("active");
+                quizSec.style.display = "block";
+            }
+        }
+
+        // ==================== Lightbox 燈箱邏輯 ====================
+        function openLightbox(index) {
+            if (!activeDeck || activeDeckImagesList.length === 0) return;
+            
+            activeImageIndex = index;
+            const lightbox = document.getElementById("lightbox");
+            const img = document.getElementById("lightboxImage");
+            const caption = document.getElementById("lightboxCaption");
+            
+            const imgName = activeDeckImagesList[index];
+            const imgUrl = `assets/${activeDeck.title}/${imgName}`;
+            
+            let slideNumText = `投影片 ${index + 1}`;
+            const numMatch = imgName.match(/image(\d+)/);
+            if (numMatch) {
+                slideNumText = `投影片 ${numMatch[1]}`;
+            }
+
+            img.src = imgUrl;
+            caption.innerText = `${activeDeck.title} - ${slideNumText}`;
+            
+            lightbox.classList.add("show");
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById("lightbox");
+            lightbox.classList.remove("show");
+        }
+
+        function navigateLightbox(direction) {
+            if (activeDeckImagesList.length === 0) return;
+            
+            let newIndex = activeImageIndex + direction;
+            if (newIndex < 0) {
+                newIndex = activeDeckImagesList.length - 1;
+            } else if (newIndex >= activeDeckImagesList.length) {
+                newIndex = 0;
+            }
+            
+            openLightbox(newIndex);
+        }
+
+        window.addEventListener("keydown", function(e) {
+            const lightbox = document.getElementById("lightbox");
+            if (lightbox.classList.contains("show")) {
+                if (e.key === "ArrowLeft") {
+                    navigateLightbox(-1);
+                } else if (e.key === "ArrowRight") {
+                    navigateLightbox(1);
+                } else if (e.key === "Escape") {
+                    closeLightbox();
+                }
+            }
+        });
+
+        document.getElementById("lightbox").addEventListener("click", function(e) {
+            if (e.target.classList.contains("lightbox") || e.target.classList.contains("lightbox-img-wrapper")) {
+                closeLightbox();
+            }
+        });
+
+        // ==================== Modal 視窗與自訂作業新增/刪除邏輯 ====================
+        function openAddModal() {
+            document.getElementById("addModal").classList.add("show");
+        }
+
+        function closeAddModal() {
+            document.getElementById("addModal").classList.remove("show");
+            document.getElementById("taskTitle").value = "";
+            document.getElementById("taskSource").value = "";
+            document.getElementById("taskDue").value = "";
+            document.getElementById("taskDesc").value = "";
+            document.getElementById("taskRequirements").value = "";
+        }
+
+        function addNewAssignment() {
+            const title = document.getElementById("taskTitle").value.trim();
+            const source = document.getElementById("taskSource").value.trim() || "自訂專案";
+            const due = document.getElementById("taskDue").value.trim() || "學期末前";
+            const desc = document.getElementById("taskDesc").value.trim() || "無描述";
+            const reqsText = document.getElementById("taskRequirements").value;
+
+            if (!title) {
+                alert("作業名稱為必填項目！");
+                return;
+            }
+
+            const reqsArray = reqsText.split("\n")
+                                      .map(line => line.trim())
+                                      .filter(line => line.length > 0);
+            
+            if (reqsArray.length === 0) {
+                reqsArray.push("自行規劃作業細項項目");
+            }
+
+            const newTask = {
+                id: "custom-" + Date.now(),
+                title: title,
+                source: source,
+                description: desc,
+                requirements: reqsArray,
+                dueDate: due,
+                role: "個人或小組自訂",
+                status: "not-started",
+                notes: "",
+                isCustom: true
+            };
+
+            assignments.push(newTask);
+            saveData();
+            closeAddModal();
+            renderDashboard();
+        }
+
+        function deleteAssignment(taskId) {
+            if (confirm("確認要刪除此項自訂作業？")) {
+                assignments = assignments.filter(t => t.id !== taskId);
+                saveData();
+                renderDashboard();
+            }
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(assignments, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "assignments_progress.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        // 頁面載入時初始化
+        window.addEventListener("DOMContentLoaded", initData);
+    </script>
+</body>
+</html>
